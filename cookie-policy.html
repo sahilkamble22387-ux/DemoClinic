@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Policy — SmileCraft Dental</title>
+  <meta name="description" content="Learn how SmileCraft Dental uses cookies and how you can manage your preferences.">
+  <link rel="stylesheet" href="shared.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { inter: ['Inter','sans-serif'] },
+        colors: { dental: { 400:'#22d3ee',500:'#06b6d4',600:'#0891b2',900:'#164e63',950:'#083344' } }
+      }}
+    }
+  </script>
+  <style>
+    .cookie-table { width:100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+    .cookie-table th { background: rgba(6,182,212,0.08); color: #94a3b8; font-weight: 600; padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .cookie-table td { padding: 10px 14px; color: #64748b; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+    .cookie-table td:first-child { color: #cbd5e1; font-weight: 500; }
+    .cookie-table tr:last-child td { border-bottom: none; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; margin-bottom: 10px; }
+    .toggle-row-label { font-size: 14px; font-weight: 600; color: #fff; }
+    .toggle-row-desc { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0; background: rgba(255,255,255,0.1); border-radius: 999px;
+      cursor: pointer; transition: background 0.3s;
+    }
+    .toggle-slider::before {
+      content:''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+      background: #fff; border-radius: 50%; transition: transform 0.3s;
+    }
+    input:checked + .toggle-slider { background: var(--cyan-500); }
+    input:checked + .toggle-slider::before { transform: translateX(20px); }
+    input:disabled + .toggle-slider { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body class="bg-[#030712] text-white font-inter">
+
+  <!-- NAV -->
+  <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-dental-400 to-dental-600 flex items-center justify-center">
+          <iconify-icon icon="lucide:heart-pulse" width="18" class="text-white"></iconify-icon>
+        </div>
+        <div>
+          <span class="text-lg font-bold tracking-tight">Smile</span><span class="text-lg font-bold tracking-tight text-dental-400">Craft</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="index.html#home" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Home</a>
+        <a href="index.html#services" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Services</a>
+        <a href="index.html#doctors" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Doctors</a>
+        <a href="index.html#contact" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Contact</a>
+      </div>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+919876543210" class="flex items-center gap-2 text-sm text-dental-400 hover:text-dental-300 transition-colors">
+          <iconify-icon icon="lucide:phone" width="14"></iconify-icon><span>+91 98765 43210</span>
+        </a>
+        <a href="index.html#appointment" class="bg-dental-500 hover:bg-dental-400 text-white text-sm font-medium px-5 py-2 rounded-lg transition-all duration-300">
+          Book Appointment
+        </a>
+      </div>
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-400 hover:text-white transition-colors">
+        <iconify-icon icon="lucide:menu" width="22" id="menuIcon"></iconify-icon>
+      </button>
+    </div>
+    <div class="mobile-menu md:hidden bg-[#0a0f1e]/95 backdrop-blur-xl border-t border-white/5" id="mobileMenu">
+      <div class="px-4 py-4 space-y-1">
+        <a href="index.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg">Home</a>
+        <a href="index.html#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="policy-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="policy-badge">
+        <iconify-icon icon="lucide:cookie" width="12"></iconify-icon>
+        Cookie Policy
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Cookie <span class="text-gradient">Policy</span></h1>
+      <p class="text-slate-400 text-base max-w-xl mx-auto">How SmileCraft Dental uses cookies and similar technologies, and how you can control them.</p>
+      <p class="text-slate-600 text-sm mt-4">Last updated: 4 May 2025</p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="policy-body">
+
+    <!-- TOC -->
+    <div class="policy-toc">
+      <h3>Table of Contents</h3>
+      <ol>
+        <li><a href="#c1">1. What Are Cookies?</a></li>
+        <li><a href="#c2">2. Types of Cookies We Use</a></li>
+        <li><a href="#c3">3. Specific Cookies Used</a></li>
+        <li><a href="#c4">4. Your Cookie Preferences</a></li>
+        <li><a href="#c5">5. Browser Controls</a></li>
+        <li><a href="#c6">6. Third-Party Cookies</a></li>
+        <li><a href="#c7">7. Updates to This Policy</a></li>
+        <li><a href="#c8">8. Contact</a></li>
+      </ol>
+    </div>
+
+    <div class="policy-section" id="c1">
+      <h2>1. What Are Cookies?</h2>
+      <p>Cookies are small text files placed on your device by a website when you visit it. They are widely used to make websites work more efficiently, remember your preferences, and provide information to website owners. Cookies do not harm your device and cannot run programs or deliver viruses.</p>
+      <p style="margin-top:12px">Similar technologies such as web beacons, pixels, and local storage may also be used in ways described in this policy.</p>
+    </div>
+
+    <div class="policy-section" id="c2">
+      <h2>2. Types of Cookies We Use</h2>
+      <p>We use the following categories of cookies:</p>
+      <ul>
+        <li><strong>Essential / Strictly Necessary:</strong> Required for the website to function. These cannot be disabled as they are fundamental to security and core features.</li>
+        <li><strong>Performance / Analytics:</strong> Help us understand how visitors interact with our site, which pages are most popular, and where errors occur. Data is aggregated and anonymous.</li>
+        <li><strong>Functional / Preference:</strong> Remember your choices (e.g., cookie consent, form preferences) to personalise your experience.</li>
+        <li><strong>Marketing (not currently used):</strong> We do not currently deploy marketing or advertising cookies.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section" id="c3">
+      <h2>3. Specific Cookies Used</h2>
+      <p>The table below lists the specific cookies placed on your device when you visit our site:</p>
+      <div style="overflow-x:auto; border-radius:12px; border: 1px solid rgba(255,255,255,0.07);">
+        <table class="cookie-table">
+          <thead>
+            <tr>
+              <th>Cookie Name</th>
+              <th>Category</th>
+              <th>Purpose</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>sc_cookies</td>
+              <td>Essential</td>
+              <td>Stores your cookie consent preference</td>
+              <td>12 months</td>
+            </tr>
+            <tr>
+              <td>_ga</td>
+              <td>Analytics</td>
+              <td>Google Analytics — distinguishes users</td>
+              <td>2 years</td>
+            </tr>
+            <tr>
+              <td>_ga_*</td>
+              <td>Analytics</td>
+              <td>Google Analytics — maintains session state</td>
+              <td>2 years</td>
+            </tr>
+            <tr>
+              <td>_gid</td>
+              <td>Analytics</td>
+              <td>Google Analytics — distinguishes users within 24h</td>
+              <td>24 hours</td>
+            </tr>
+            <tr>
+              <td>_gat</td>
+              <td>Analytics</td>
+              <td>Google Analytics — throttles request rate</td>
+              <td>1 minute</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="policy-section" id="c4">
+      <h2>4. Your Cookie Preferences</h2>
+      <p>You can update your cookie preferences at any time using the toggles below. Essential cookies are required and cannot be disabled.</p>
+      <div style="margin-top:20px">
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-row-label">Essential Cookies</div>
+            <div class="toggle-row-desc">Required for the website to function correctly. Cannot be disabled.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked disabled>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-row-label">Analytics Cookies</div>
+            <div class="toggle-row-desc">Help us understand visitor behaviour and improve our site. All data is anonymised.</div>
+          </div>
+          <label class="toggle" id="analyticsToggleLabel">
+            <input type="checkbox" id="analyticsToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-row-label">Preference Cookies</div>
+            <div class="toggle-row-desc">Remember your settings and choices for a better experience.</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="prefToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <button onclick="savePreferences()" style="margin-top:16px; background:var(--cyan-500); color:#fff; border:none; padding:10px 28px; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#22d3ee'" onmouseout="this.style.background='var(--cyan-500)'">
+        Save Preferences
+      </button>
+    </div>
+
+    <div class="policy-section" id="c5">
+      <h2>5. Browser Controls</h2>
+      <p>Most web browsers allow you to control cookies through their settings. You can typically:</p>
+      <ul>
+        <li>View cookies stored on your device.</li>
+        <li>Delete all or specific cookies.</li>
+        <li>Block third-party cookies.</li>
+        <li>Block all cookies (note: this may break some website functionality).</li>
+      </ul>
+      <p style="margin-top:12px">Links to cookie management guides for common browsers:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471" target="_blank" rel="noopener">Apple Safari</a></li>
+        <li><a href="https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge" target="_blank" rel="noopener">Microsoft Edge</a></li>
+      </ul>
+    </div>
+
+    <div class="policy-section" id="c6">
+      <h2>6. Third-Party Cookies</h2>
+      <p>Certain features of our website may set cookies from third parties:</p>
+      <ul>
+        <li><strong>Google Analytics:</strong> Used for website traffic analysis. Google's privacy policy applies: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+        <li><strong>Google Maps:</strong> If you interact with our embedded map, Google may set cookies. Governed by Google's cookie policy.</li>
+      </ul>
+      <p style="margin-top:12px">We have no control over third-party cookies. Please refer to the respective third parties' privacy and cookie policies.</p>
+    </div>
+
+    <div class="policy-section" id="c7">
+      <h2>7. Updates to This Policy</h2>
+      <p>We may update this Cookie Policy from time to time. Any changes will be posted on this page with an updated "Last updated" date. If we make significant changes, we may notify you via a banner on the website.</p>
+    </div>
+
+    <div class="policy-section" id="c8">
+      <h2>8. Contact</h2>
+      <p>For questions about our use of cookies:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:privacy@smilecraftdental.com">privacy@smilecraftdental.com</a></li>
+        <li><strong>Phone:</strong> +91 98765 43210</li>
+      </ul>
+    </div>
+
+    <div class="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-sm text-dental-400 hover:text-dental-300 transition-colors">
+        <iconify-icon icon="lucide:arrow-left" width="16"></iconify-icon> Back to Website
+      </a>
+      <div class="flex gap-4 text-xs text-slate-600">
+        <a href="privacy-policy.html" class="hover:text-slate-400 transition-colors">Privacy Policy</a>
+        <a href="terms-of-service.html" class="hover:text-slate-400 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate-600">© 2025 SmileCraft Dental. All rights reserved.</p>
+      <div class="flex gap-5 text-xs text-slate-600">
+        <a href="privacy-policy.html" class="hover:text-dental-400 transition-colors">Privacy Policy</a>
+        <a href="terms-of-service.html" class="hover:text-dental-400 transition-colors">Terms of Service</a>
+        <a href="cookie-policy.html" class="hover:text-dental-400 transition-colors">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookieBanner">
+    <div class="cookie-inner">
+      <div class="cookie-text">
+        <strong>🍪 We use cookies</strong> to enhance your browsing experience.
+        <span class="cookie-links"> <a href="cookie-policy.html">Cookie Policy</a> · <a href="privacy-policy.html">Privacy Policy</a></span>
+      </div>
+      <div class="cookie-btns">
+        <button class="btn-decline" onclick="declineCookies()">Decline</button>
+        <button class="btn-accept" onclick="acceptCookies()">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+    <iconify-icon icon="lucide:chevron-up" width="18" class="text-slate-400"></iconify-icon>
+  </button>
+
+  <script src="shared.js"></script>
+  <script>
+    function savePreferences() {
+      localStorage.setItem('sc_cookies', 'custom');
+      localStorage.setItem('sc_analytics', document.getElementById('analyticsToggle').checked ? '1' : '0');
+      localStorage.setItem('sc_prefs', document.getElementById('prefToggle').checked ? '1' : '0');
+      const btn = event.target;
+      btn.textContent = '✓ Saved!';
+      btn.style.background = '#10b981';
+      setTimeout(() => { btn.textContent = 'Save Preferences'; btn.style.background = 'var(--cyan-500)'; }, 2000);
+    }
+    // Restore saved toggles
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('sc_analytics') === '0') document.getElementById('analyticsToggle').checked = false;
+      if (localStorage.getItem('sc_prefs') === '0') document.getElementById('prefToggle').checked = false;
+    });
+  </script>
+</body>
+</html>

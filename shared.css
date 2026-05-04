@@ -1,0 +1,191 @@
+/* =====================================================
+   SMILECRAFT DENTAL — SHARED STYLES
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* { font-family: 'Inter', sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cyan-400: #22d3ee;
+  --cyan-500: #06b6d4;
+  --cyan-600: #0891b2;
+  --bg:       #030712;
+  --surface:  #0f172a;
+  --border:   rgba(255,255,255,0.08);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #030712; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+
+body { background: var(--bg); color: #fff; overflow-x: hidden; }
+
+/* ── Glass ── */
+.glass-nav {
+  background: rgba(3,7,18,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.glass-panel {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── Gradients ── */
+.text-gradient {
+  background: linear-gradient(135deg, #22d3ee, #06b6d4, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.glow-cyan { box-shadow: 0 0 40px rgba(6,182,212,0.15); }
+
+/* ── Card Hover ── */
+.card-hover { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6,182,212,0.3);
+  box-shadow: 0 20px 40px rgba(6,182,212,0.1);
+}
+
+/* ── Cookie Banner ── */
+#cookieBanner {
+  position: fixed; bottom: -160px; left: 0; right: 0; z-index: 9999;
+  transition: bottom 0.5s cubic-bezier(0.4,0,0.2,1);
+  padding: 0 16px 16px;
+}
+#cookieBanner.show { bottom: 0; }
+.cookie-inner {
+  max-width: 900px; margin: 0 auto;
+  background: rgba(15,23,42,0.97);
+  border: 1px solid rgba(6,182,212,0.25);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  box-shadow: 0 -4px 40px rgba(6,182,212,0.1);
+  backdrop-filter: blur(20px);
+}
+.cookie-text { flex: 1; min-width: 240px; font-size: 13px; color: #94a3b8; line-height: 1.6; }
+.cookie-text strong { color: #fff; }
+.cookie-btns { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
+.btn-accept {
+  background: var(--cyan-500); color: #fff;
+  border: none; padding: 9px 22px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.btn-accept:hover { background: var(--cyan-400); box-shadow: 0 4px 16px rgba(6,182,212,0.3); }
+.btn-decline {
+  background: transparent; color: #64748b;
+  border: 1px solid rgba(255,255,255,0.1); padding: 9px 18px;
+  border-radius: 10px; font-size: 13px; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-decline:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+.cookie-links { font-size: 12px; color: #475569; }
+.cookie-links a { color: var(--cyan-500); text-decoration: none; }
+.cookie-links a:hover { text-decoration: underline; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+  z-index: 9000; opacity: 0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── Modal ── */
+.modal-overlay {
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-content {
+  transform: scale(0.95) translateY(20px);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+
+/* ── Mobile Menu ── */
+.mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+.mobile-menu.open { max-height: 500px; opacity: 1; }
+
+/* ── Back To Top ── */
+#backToTop {
+  position: fixed; bottom: 24px; left: 24px; z-index: 50;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: all 0.3s;
+}
+#backToTop:hover { border-color: rgba(6,182,212,0.4); }
+
+/* ── Policy Pages ── */
+.policy-hero {
+  padding: 120px 0 60px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(6,182,212,0.1) 0%, transparent 60%);
+  text-align: center;
+}
+.policy-body {
+  max-width: 820px; margin: 0 auto; padding: 0 24px 80px;
+}
+.policy-section { margin-bottom: 40px; }
+.policy-section h2 {
+  font-size: 18px; font-weight: 700; color: #fff;
+  margin-bottom: 12px; padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.policy-section p, .policy-section li {
+  font-size: 14px; color: #94a3b8; line-height: 1.8;
+}
+.policy-section ul { list-style: none; padding: 0; }
+.policy-section ul li { padding-left: 20px; position: relative; margin-bottom: 6px; }
+.policy-section ul li::before {
+  content: '→'; position: absolute; left: 0; color: var(--cyan-500);
+}
+.policy-section a { color: var(--cyan-500); text-decoration: none; }
+.policy-section a:hover { text-decoration: underline; }
+.policy-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 999px;
+  border: 1px solid rgba(6,182,212,0.2);
+  background: rgba(6,182,212,0.05);
+  font-size: 11px; font-weight: 600; color: var(--cyan-400);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.policy-toc {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px; padding: 24px; margin-bottom: 40px;
+}
+.policy-toc h3 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+.policy-toc ol { padding-left: 18px; }
+.policy-toc li { font-size: 13px; color: #64748b; margin-bottom: 6px; }
+.policy-toc a { color: var(--cyan-500); text-decoration: none; }
+.policy-toc a:hover { text-decoration: underline; }
+
+/* ── Animations ── */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes pulse-slow { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+
+/* ── Forms ── */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(6,182,212,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.1);
+}
+
+/* ── WhatsApp Float ── */
+.wa-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+  transition: transform 0.3s, box-shadow 0.3s; text-decoration: none;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
