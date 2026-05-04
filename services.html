@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services — SmileCraft Dental</title>
+  <meta name="description" content="Explore the full range of dental services at SmileCraft Dental — from implants and braces to whitening and pediatric care.">
+  <link rel="stylesheet" href="shared.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{inter:['Inter','sans-serif']},colors:{dental:{400:'#22d3ee',500:'#06b6d4',600:'#0891b2',900:'#164e63',950:'#083344'}}}}}</script>
+  <style>
+    .svc-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);display:block;text-decoration:none;color:#fff}
+    .svc-card:hover{transform:translateY(-4px);border-color:rgba(6,182,212,0.3);box-shadow:0 20px 40px rgba(6,182,212,0.1)}
+    .svc-card:hover .svc-arrow{transform:translateX(4px);opacity:1}
+    .svc-card:hover .svc-icon{transform:scale(1.1)}
+    .svc-icon{transition:transform 0.3s}
+    .svc-arrow{opacity:0;transition:all 0.3s}
+  </style>
+</head>
+<body class="bg-[#030712] text-white font-inter overflow-x-hidden">
+  <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-gradient-to-br from-dental-400 to-dental-600 flex items-center justify-center"><iconify-icon icon="lucide:heart-pulse" width="18" class="text-white"></iconify-icon></div><div><span class="text-lg font-bold">Smile</span><span class="text-lg font-bold text-dental-400">Craft</span></div></a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Home</a>
+        <a href="services.html" class="px-3 py-2 text-sm text-white bg-white/5 rounded-lg">Services</a>
+        <a href="about.html" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">About</a>
+        <a href="doctors.html" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Doctors</a>
+        <a href="contact.html" class="px-3 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Contact</a>
+      </div>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+919876543210" class="flex items-center gap-2 text-sm text-dental-400"><iconify-icon icon="lucide:phone" width="14"></iconify-icon>+91 98765 43210</a>
+        <a href="contact.html" class="bg-dental-500 hover:bg-dental-400 text-white text-sm font-medium px-5 py-2 rounded-lg transition-all">Book Appointment</a>
+      </div>
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-400 hover:text-white"><iconify-icon icon="lucide:menu" width="22" id="menuIcon"></iconify-icon></button>
+    </div>
+    <div class="mobile-menu md:hidden bg-[#0a0f1e]/95 backdrop-blur-xl border-t border-white/5" id="mobileMenu">
+      <div class="px-4 py-4 space-y-1">
+        <a href="index.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 rounded-lg">Home</a>
+        <a href="services.html" class="block px-3 py-2.5 text-sm text-white bg-white/5 rounded-lg">Services</a>
+        <a href="about.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 rounded-lg">About</a>
+        <a href="doctors.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 rounded-lg">Doctors</a>
+        <a href="contact.html" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 rounded-lg">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="policy-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="policy-badge"><iconify-icon icon="lucide:sparkles" width="12"></iconify-icon>Our Services</div>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Comprehensive <span class="text-gradient">Dental Care</span></h1>
+      <p class="text-slate-400 text-base max-w-xl mx-auto">From routine checkups to advanced cosmetic procedures, we provide a full spectrum of treatments using cutting-edge technology.</p>
+    </div>
+  </div>
+
+  <section class="pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <a href="service.html?id=dental-implants" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#06b6d4]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:scan" width="22" class="text-[#06b6d4]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Dental Implants</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Permanent tooth replacement solutions with titanium implants that look and feel like natural teeth.</p>
+          <div class="flex items-center gap-1 text-[#06b6d4] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=smile-design" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#10b981]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:smile" width="22" class="text-[#10b981]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Smile Design</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Transform your smile with digital design technology and cosmetic expertise.</p>
+          <div class="flex items-center gap-1 text-[#10b981] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=braces-aligners" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#8b5cf6]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:align-center-vertical" width="22" class="text-[#8b5cf6]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Braces & Aligners</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Orthodontic treatments including traditional braces and clear aligners for perfectly aligned teeth.</p>
+          <div class="flex items-center gap-1 text-[#8b5cf6] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=teeth-whitening" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#f59e0b]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:sun" width="22" class="text-[#f59e0b]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Teeth Whitening</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Professional whitening treatments that brighten your smile by several shades in one visit.</p>
+          <div class="flex items-center gap-1 text-[#f59e0b] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=root-canal" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#f43f5e]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:shield-check" width="22" class="text-[#f43f5e]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Root Canal</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Painless root canal treatments with advanced rotary instruments and single-sitting procedures.</p>
+          <div class="flex items-center gap-1 text-[#f43f5e] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=crowns-bridges" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#0ea5e9]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:crown" width="22" class="text-[#0ea5e9]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Crowns & Bridges</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">High-quality ceramic and zirconia crowns and bridges for durable, natural-looking restorations.</p>
+          <div class="flex items-center gap-1 text-[#0ea5e9] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=wisdom-teeth" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#14b8a6]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:scissors" width="22" class="text-[#14b8a6]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Wisdom Teeth</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Safe and comfortable surgical extraction of impacted wisdom teeth by experienced oral surgeons.</p>
+          <div class="flex items-center gap-1 text-[#14b8a6] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=pediatric-dentistry" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#f97316]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:baby" width="22" class="text-[#f97316]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Pediatric Dentistry</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Gentle dental care for children in a fun, friendly environment they'll love visiting.</p>
+          <div class="flex items-center gap-1 text-[#f97316] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+        <a href="service.html?id=teeth-cleaning" class="svc-card">
+          <div class="svc-icon w-12 h-12 rounded-xl bg-[#84cc16]/10 flex items-center justify-center mb-4"><iconify-icon icon="lucide:sparkles" width="22" class="text-[#84cc16]"></iconify-icon></div>
+          <h3 class="text-base font-semibold mb-2">Teeth Cleaning</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">Professional scaling and polishing to maintain optimal oral hygiene and prevent gum disease.</p>
+          <div class="flex items-center gap-1 text-[#84cc16] text-xs font-medium"><span>Learn More</span><iconify-icon icon="lucide:arrow-right" width="14" class="svc-arrow"></iconify-icon></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/5 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate-600">© 2025 SmileCraft Dental. All rights reserved.</p>
+      <div class="flex gap-5 text-xs text-slate-600"><a href="privacy-policy.html" class="hover:text-dental-400">Privacy</a><a href="terms-of-service.html" class="hover:text-dental-400">Terms</a><a href="cookie-policy.html" class="hover:text-dental-400">Cookies</a></div>
+    </div>
+  </footer>
+  <div id="cookieBanner"><div class="cookie-inner"><div class="cookie-text"><strong>🍪 We use cookies</strong> to enhance your experience. <span class="cookie-links"><a href="cookie-policy.html">Cookie Policy</a></span></div><div class="cookie-btns"><button class="btn-decline" onclick="declineCookies()">Decline</button><button class="btn-accept" onclick="acceptCookies()">Accept All</button></div></div></div>
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><iconify-icon icon="lucide:chevron-up" width="18" class="text-slate-400"></iconify-icon></button>
+  <script src="shared.js"></script>
+</body>
+</html>
